@@ -47,7 +47,7 @@ his-dynamic-widget (动态组件库)
     ├── Field Widgets - 40+ 字段组件
     └── Container Widgets - 容器组件
             ↓
-his-element-plus (基础组件库)
+element-plus-his (基础组件库)
     ├── Element Plus 官方组件封装
     ├── 医疗行业专用组件
     └── 主题定制
@@ -108,7 +108,7 @@ his-dynamic-widget/src/
 {
   "dependencies": {
     "vue": "^3.x",
-    "element-plus-his": "^4.x",     // 基础 UI 组件库（封装的 Element Plus）
+    "element-plus-his": "...",    // 基础 UI 组件库（基于开源 Element Plus 二次封装）
     "vxe-table": "^4.18.x",          // VXE 高级表格
     "vxe-pc-ui": "^4.13.x",          // VXE UI 组件
     "lodash-es": "^4.x",             // 工具库
@@ -125,7 +125,7 @@ his-dynamic-widget/src/
 
 ```bash
 # 在业务项目中安装
-npm install his-dynamic-widget his-element-plus
+npm install his-dynamic-widget element-plus-his
 ```
 
 ### 2.2 引入

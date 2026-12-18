@@ -1,6 +1,9 @@
-# his-element-plus 基础组件库文档
+# element-plus-his 基础组件库文档
 
-> 本文档记录 his-element-plus 基础组件库的架构和使用方法，作为 his-dynamic-widget 的底层依赖。
+> 本文档记录 `element-plus-his` 的架构和使用方法。该库基于开源 [Element Plus](https://element-plus.org/) 二次封装，是 his-dynamic-widget 的底层 UI 依赖。
+>
+> - **npm 包名 / import 路径**：`element-plus-his`（当前版本 `0.0.161-beta.0`，注意是 `element` 在前、`his` 在后）。所有 import 统一写 `from 'element-plus-his'`。
+> - 全局引入：`import ElementPlus from 'element-plus-his'` + `import 'element-plus-his/dist/index.css'`，并在 `main.js` 中 `app.use(ElementPlus, { locale, size })`；模板中的 `<el-xxx>` 组件无需单独 import。
 
 ---
 
@@ -9,7 +12,7 @@
 ### 1.1 Monorepo 结构
 
 ```
-his-element-plus/
+element-plus-his/
 ├── packages/
 │   ├── components/          # 组件源码
 │   ├── theme-chalk/          # SCSS 样式源码
@@ -79,8 +82,58 @@ import {
   ElEmpty,
   ElLoading,
   ElScrollbar
-} from 'his-element-plus'
+} from 'element-plus-his'
 ```
+
+> 注意：`<el-button>`、`<el-dialog>` 等组件已由 `app.use(ElementPlus)` 全局注册，模板中无需 import；只有 `ElMessage`/`ElMessageBox` 等函数式 API、JSX 内使用的组件和 hooks 才需要显式引入。
+
+### 2.1 Hooks 与上下文
+
+`element-plus-his` 基于开源 Element Plus 二次封装并内置其依赖，**项目无需单独安装 `element-plus`**。
+所有 hooks、上下文 key 与 `dayjs` 统一从 `element-plus-his` 引入，**不要从 `element-plus` 引入**（否则会产生两份实例，导致注入上下文失效）。
+
+```js
+import {
+  useFormItem, useFormItemInputId,        // 表单项上下文
+  formContextKey, formItemContextKey,     // inject key
+  useFormDisabled, useFormSize,           // 表单状态透传
+  useDelayedToggle,                       // 延迟显隐
+  dayjs                                   // 重新导出的日期工具
+} from 'element-plus-his'
+```
+
+**下表为项目中实际使用的 hooks：**
+
+| Hook / Key | 说明 | 用法 |
+|:-----------|:-----|:-----|
+| `useFormItem()` | 返回 `{ formItem }`，拿到所在 `ElFormItem` 实例 | 自定义控件值变化时调用 `formItem?.validate('change')` 触发校验 |
+| `formItemContextKey` | `ElFormItem` 的 provide/inject key | JSX slot 中 `inject(formItemContextKey, null)` 拿到 formItem |
+| `useDelayedToggle()` | 带 `showAfter`/`hideAfter` 延迟的开关控制 | 返回 `{ onOpen, onClose }`，用于 tooltip/popover 防抖 |
+
+```js
+// ① 自定义表单控件触发校验
+import { useFormItem } from 'element-plus-his'
+const { formItem } = useFormItem()
+watch(model, () => {
+  if (props.validateEvent) formItem?.validate?.('change').catch(() => {})
+})
+
+// ② JSX slot 注入 formItem
+import { inject } from 'vue'
+import { formItemContextKey } from 'element-plus-his'
+const formItem = inject(formItemContextKey, null)
+formItem?.validate?.('change')
+
+// ③ 延迟显隐（避免悬浮抖动）
+import { useDelayedToggle } from 'element-plus-his'
+const { onOpen, onClose } = useDelayedToggle({
+  showAfter: 200, hideAfter: 200,
+  open: () => { /* 加载浮层数据 */ },
+  close: () => { /* 清理 */ }
+})
+```
+
+**更多可用 hooks**（库主入口已透出，按需使用）：`useAttrs`、`useId`、`useLocale`/`translate`、`useNamespace`、`useZIndex`、`useSize`/`useGlobalSize`、`usePopper`、`useTeleport`、`useFocus`、`useModal`、`useDraggable`、`useTimeout`、`useThrottleRender`、`useEmptyValues`、`useEscapeKeydown`、`useFloating`、`useComposition` 等。
 
 ---
 
@@ -195,7 +248,7 @@ scrollToField(prop)             // 滚动到字段
 ## 六、Message 消息提示
 
 ```javascript
-import { ElMessage } from 'his-element-plus'
+import { ElMessage } from 'element-plus-his'
 
 // 成功提示
 ElMessage.success('操作成功')
@@ -228,7 +281,7 @@ ElMessage.closeAll()
 ## 七、MessageBox 消息确认框
 
 ```javascript
-import { ElMessageBox } from 'his-element-plus'
+import { ElMessageBox } from 'element-plus-his'
 
 // 确认框
 await ElMessageBox.confirm('确定要删除吗？', '提示', {

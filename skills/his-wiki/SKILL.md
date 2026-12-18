@@ -1,5 +1,5 @@
 ---
-name: wiki
+name: his-wiki
 description: 集团wiki登录方式，用于产品需求PRD的访问。
 license: MIT
 agent_created: true
@@ -13,4 +13,3 @@ agent_created: true
 
 3. 上述操作完成后，重新打开wiki地址验证是否登录成功
 
-   
