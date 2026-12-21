@@ -1,7 +1,7 @@
 # his-dynamic-widget 动态组件库使用文档
 
 > 本文档详细记录 his-dynamic-widget 动态组件库的完整使用方法，支持基于 JSON 配置动态渲染表格和表单。
-> 
+>
 
 ---
 
@@ -151,7 +151,7 @@ import { DynamicTable, DynamicForm } from 'his-dynamic-widget'
       v-model="searchData"
       @notify="handleFormNotify"
     />
-    
+
     <!-- 数据表格 -->
     <DynamicTable
       :columns="tableColumns"
@@ -172,16 +172,16 @@ const searchFormItems = ref([
   { formDataKey: 'name', labelName: '姓名',
     childWidget: { widget: 'input', widgetAttrs: { clearable: true }}},
   { formDataKey: 'status', labelName: '状态',
-    childWidget: { widget: 'select', widgetAttrs: { 
+    childWidget: { widget: 'select', widgetAttrs: {
       options: [{ label: '启用', value: 1 }, { label: '禁用', value: 0 }],
-      clearable: true 
+      clearable: true
     }}}
 ])
 
 // 表格列配置
 const tableColumns = ref([
   { prop: 'name', label: '姓名', sortable: true },
-  { prop: 'status', label: '状态', 
+  { prop: 'status', label: '状态',
     render: (h, { row }) => row.status === 1 ? '启用' : '禁用' },
   { prop: 'operation', label: '操作', slot: 'operation' }
 ])
@@ -238,7 +238,7 @@ interface DynamicTableProps {
   rowKey?: string                    // 行数据 Key，默认 'id'
   columns?: ColumnConfig[]            // 表格列配置数组
   modelValue?: any[]                 // 表格数据 v-model
-  
+
   // ========== 分页配置 ==========
   page?: {                           // 分页数据
     page_num: number                 // 当前页码
@@ -253,7 +253,7 @@ interface DynamicTableProps {
     layout?: string                  // 默认 'total, sizes, prev, pager, next, jumper'
   }
   pageAlign?: string                 // 分页对齐方式，默认 'right'
-  
+
   // ========== 样式配置 ==========
   alignWhole?: string               // 单元格内容对齐，默认 'left'
   headerAlign?: string              // 表头对齐方式，默认 ''
@@ -263,35 +263,35 @@ interface DynamicTableProps {
   showTopSlotBorder?: boolean       // 显示顶部插槽边框，默认 false
   showErrorTipText?: boolean        // 显示错误提示文本，默认 false
   isHisStyle?: boolean              // HIS 系统风格，默认 true
-  
+
   // ========== 加载状态 ==========
   loading?: boolean                 // 加载状态
-  
+
   // ========== 选择配置 ==========
   singleSelection?: any             // 单选 v-model（行 ID 或行对象）
-  
+
   // ========== 合并单元格 ==========
   tableSpan?: TableSpanItem[]       // 合并配置数据
-  
+
   // ========== 表格框选 ==========
   isUseTableSelection?: boolean     // 是否使用表格框选，默认 false
-  
+
   // ========== 表格内表单验证 ==========
   isTipError?: boolean              // 单元格内表单是否显示错误提示，默认 true
-  
+
   // ========== 行禁用 ==========
   disabledRow?: Function            // 禁用行函数，参数 (row, rowIndex, column)
-  
+
   // ========== 行/单元格样式 ==========
   rowStyle?: Function                // 行样式函数
   cellStyle?: Function              // 单元格样式函数
   rowClassName?: Function            // 行类名函数
   cellClassName?: Function           // 单元格类名函数
   headerCellClassName?: Function    // 表头单元格类名函数
-  
+
   // ========== 高级配置（透传 VXE） ==========
   'span-method'?: Function           // VXE 合并方法
-  
+
   // ========== API ==========
   widgetApi?: WidgetApi             // 组件 API 对象
 }
@@ -309,28 +309,28 @@ interface ColumnConfig {
   width?: number | string           // 列宽，如 150 或 '150px'
   minWidth?: number | string        // 最小列宽
   sortable?: boolean                 // 是否可排序
-  
+
   // ========== 对齐与固定 ==========
   align?: 'left' | 'center' | 'right'  // 单元格对齐
   headerAlign?: string              // 表头对齐
   fixed?: boolean | 'left' | 'right'  // 固定列
-  
+
   // ========== 隐藏与权限 ==========
   hidden?: boolean | Function       // 隐藏列
   permission?: string[]             // 权限标识（单）
   permissions?: string[]            // 权限标识（复数）
   checkedInTool?: boolean            // 工具栏列配置是否勾选
-  
+
   // ========== 验证 ==========
   required?: boolean                 // 必填标记（显示红色星号）
   rules?: ValidationRule[]          // 验证规则
-  
+
   // ========== 列类型 ==========
   type?: 'selection' | 'single-selection' | 'index' | 'radio' | 'checkbox' | 'seq' | 'expand'
-  
+
   // ========== 多级表头 ==========
   children?: ColumnConfig[]         // 子列配置（多级表头）
-  
+
   // ========== 单元格渲染（按优先级） ==========
   // 优先级: childWidget > render > cellRender > slot > 默认文本
   childWidget?: ChildWidgetConfig    // 子组件配置（单元格内嵌入表单组件）
@@ -338,15 +338,15 @@ interface ColumnConfig {
   cellRender?: Function              // 单元格渲染函数
   slot?: string                     // Vue 插槽名（template 使用 #slot）
   headerSlot?: string                // 表头插槽名
-  
+
   // ========== VXE 特有配置 ==========
   showOverflow?: boolean | 'tooltip' | 'ellipsis' | string
   rowHeight?: number | Function     // 行高（动态）
   isTaskMultiLine?: boolean          // 多任务行标记
-  
+
   // ========== 编辑状态 ==========
   editing?: boolean                  // 是否可编辑（行级控制）
-  
+
   // ========== 其他 ==========
   key?: string                      // 列唯一标识
 }
@@ -392,22 +392,22 @@ const singleSelection = ref(null)
 const tableColumns = ref([
   // 复选框列
   { type: 'selection', width: 55, align: 'center' },
-  
+
   // 序号列
   { type: 'index', label: '序号', width: 70, align: 'center' },
-  
+
   // 基础列
-  { 
-    prop: 'userName', 
-    label: '用户名', 
-    width: 150, 
+  {
+    prop: 'userName',
+    label: '用户名',
+    width: 150,
     sortable: true,
     fixed: 'left'
   },
   { prop: 'realName', label: '姓名', width: 120, sortable: true },
   { prop: 'phone', label: '手机号', width: 130 },
   { prop: 'email', label: '邮箱', minWidth: 200 },
-  
+
   // 状态列（使用 render 函数）
   {
     prop: 'status',
@@ -421,7 +421,7 @@ const tableColumns = ref([
       return <el-tag type={statusMap[row.status]}>{labelMap[row.status]}</el-tag>
     }
   },
-  
+
   // 日期列（格式化显示）
   {
     prop: 'createTime',
@@ -430,7 +430,7 @@ const tableColumns = ref([
     sortable: true,
     render: (h, { row }) => <span>{row.createTime?.substring(0, 19)}</span>
   },
-  
+
   // 开关列（行内编辑）
   {
     prop: 'enable',
@@ -439,13 +439,13 @@ const tableColumns = ref([
     align: 'center',
     childWidget: {
       widget: 'switch',
-      widgetAttrs: { 
-        activeValue: 1, 
-        inactiveValue: 0 
+      widgetAttrs: {
+        activeValue: 1,
+        inactiveValue: 0
       }
     }
   },
-  
+
   // 操作列（固定在右侧）
   { prop: 'operation', label: '操作', width: 150, fixed: 'right', slot: 'operation' }
 ])
@@ -521,7 +521,7 @@ const tableColumns = ref([
       }
     }
   },
-  
+
   // 下拉框单元格
   {
     prop: 'gender',
@@ -538,7 +538,7 @@ const tableColumns = ref([
       }
     }
   },
-  
+
   // 数字输入单元格
   {
     prop: 'sortOrder',
@@ -549,7 +549,7 @@ const tableColumns = ref([
       widgetAttrs: { min: 0, max: 9999, precision: 0 }
     }
   },
-  
+
   // 日期单元格
   {
     prop: 'birthday',
@@ -565,7 +565,7 @@ const tableColumns = ref([
       }
     }
   },
-  
+
   // 开关单元格（可编辑状态）
   {
     prop: 'isVip',
@@ -579,7 +579,7 @@ const tableColumns = ref([
       }
     }
   },
-  
+
   // 带验证的输入框
   {
     prop: 'email',
@@ -649,7 +649,7 @@ function handleTableNotify({ eventType, args, value, multipleSelection, page }) 
     case 'current-change':          // 单选行变化（VXE）
       console.log('单选行:', value)
       break
-      
+
     // ========== 单元格事件 ==========
     case 'cell-click':              // 单击单元格
       console.log('单元格:', args[0])
@@ -662,19 +662,19 @@ function handleTableNotify({ eventType, args, value, multipleSelection, page }) 
     case 'cell-menu':               // 右键单元格菜单
       console.log('单元格菜单:', args)
       break
-      
+
     // ========== 行事件 ==========
     case 'row-click':               // 单击行
       console.log('行:', args[0])
       break
-      
+
     // ========== 表头事件 ==========
     case 'header-cell-click':       // 点击表头单元格
     case 'header-cell-menu':        // 右键表头菜单（VXE）
     case 'column-resizable-change':  // 列宽拖拽变化（VXE）
       console.log('列宽变化:', value)
       break
-      
+
     // ========== 排序和筛选 ==========
     case 'sort-change':            // 排序变化
       console.log('排序:', args)
@@ -682,7 +682,7 @@ function handleTableNotify({ eventType, args, value, multipleSelection, page }) 
     case 'filter-change':          // 筛选变化
       console.log('筛选:', args[0])
       break
-      
+
     // ========== 分页事件 ==========
     case 'size-change':            // 每页条数变化
       console.log('分页:', page)
@@ -690,7 +690,7 @@ function handleTableNotify({ eventType, args, value, multipleSelection, page }) 
     case 'current-change':         // 当前页变化（VXE）
       console.log('当前页:', page)
       break
-      
+
     // ========== 展开事件 ==========
     case 'toggle-row-expand':       // 展开/收起行（VXE）
       console.log('展开行:', args)
@@ -728,7 +728,7 @@ interface DynamicTableVxeProps {
   // VXE 特有
   fixed?: boolean                   // 列文字溢出时固定，默认 true
   columnWidth?: number | string    // 默认列宽，默认 150
-  
+
   // 分页
   pagination?: {
     align?: 'left' | 'center' | 'right'
@@ -771,19 +771,19 @@ interface DynamicTableVxeProps {
     <template #top-right>
       <el-button type="primary" @click="handleExport">导出</el-button>
     </template>
-    
+
     <!-- 底部插槽 -->
     <template #bottom-left>
       <span>已选中 {multipleSelection.length} 项</span>
     </template>
-    
+
     <!-- 操作列插槽 -->
     <template #operation="{ row }">
       <el-button type="primary" link @click="handleView(row)">查看</el-button>
       <el-button type="primary" link @click="handleEdit(row)">编辑</el-button>
       <el-button type="danger" link @click="handleDelete(row)">删除</el-button>
     </template>
-    
+
     <!-- 空数据插槽 -->
     <template #empty>
       <el-empty description="暂无数据" />
@@ -804,10 +804,10 @@ const pageData = reactive({ page_num: 1, page_size: 50, total_num: 0 })
 const tableColumns = ref([
   // VXE 单选列
   { type: 'radio', width: 60, align: 'center', label: '选择' },
-  
+
   // 序号
   { type: 'seq', label: '序号', width: 70 },
-  
+
   // 基础列
   { prop: 'id', label: 'ID', width: 80, sortable: true },
   { prop: 'userName', label: '用户名', width: 150, sortable: true, fixed: 'left' },
@@ -818,7 +818,7 @@ const tableColumns = ref([
   { prop: 'position', label: '职位', width: 120 },
   { prop: 'city', label: '城市', width: 100 },
   { prop: 'address', label: '地址', minWidth: 200 },
-  
+
   // 状态列
   {
     prop: 'status',
@@ -831,11 +831,11 @@ const tableColumns = ref([
       </el-tag>
     )
   },
-  
+
   // 日期列
   { prop: 'createTime', label: '创建时间', width: 180, sortable: true },
   { prop: 'updateTime', label: '更新时间', width: 180 },
-  
+
   // 操作列
   { prop: 'operation', label: '操作', width: 180, fixed: 'right', slot: 'operation' }
 ])
@@ -858,13 +858,13 @@ function handleRadioChange(row) {
 // 暴露的方法
 onMounted(() => {
   const api = vxeTableRef.value.widgetApi
-  
+
   // 获取选中行ID列表
   const selectedIds = api.getSelections()
-  
+
   // 获取选中行对象列表
   const selectedRows = api.getSelectionItems()
-  
+
   // 清空选择
   // api.clearSelectionState()
 })
@@ -909,7 +909,7 @@ interface DynamicFormProps {
   // ========== 核心配置 ==========
   formItems?: FormItemConfig[]      // 表单配置数组（必填）
   modelValue?: Record<string, any>  // 表单数据 v-model
-  
+
   // ========== 布局配置 ==========
   formConfig?: {                    // 表单整体配置
     rowWidgetAttrs?: {              // el-row 属性
@@ -919,13 +919,13 @@ interface DynamicFormProps {
   isAutoConvertToRowCol?: boolean   // 自动转换为行列布局，默认 true
   useDefaultCol?: boolean           // 使用默认栅格，默认 false
   itemWidth?: string | number       // 每个表单项的固定宽度
-  
+
   // ========== 搜索相关 ==========
   changeTriggerSearch?: boolean     // change 事件是否触发搜索，默认 true
-  
+
   // ========== 状态 ==========
   loading?: boolean                 // 加载状态
-  
+
   // ========== API ==========
   widgetApi?: WidgetApi             // 组件 API
 }
@@ -938,11 +938,11 @@ interface FormItemConfig {
   // ========== 必填字段 ==========
   formDataKey: string               // 数据字段 key（唯一标识）
   widget: string                    // 组件类型（对应 field-widget 目录名）
-  
+
   // ========== 标签配置 ==========
   labelName?: string                // 标签文本
   labelWidth?: string               // 标签宽度，如 '80px'
-  
+
   // ========== 布局配置 ==========
   isSingleRow?: boolean             // 单独占一行
   isRowRight?: boolean              // 右对齐
@@ -956,23 +956,23 @@ interface FormItemConfig {
     xl?: number                     // 1672px - 2004px
     xxl?: number                    // > 2004px
   }
-  
+
   // ========== 显示控制 ==========
   hidden?: boolean | Function       // 隐藏（函数可访问 formData）
   permission?: string[]             // 权限控制
   permissions?: string[]           // 权限控制（复数）
-  
+
   // ========== 禁用/只读 ==========
   disabled?: boolean                // 禁用
   readonly?: boolean                // 只读
-  
+
   // ========== 必填与验证 ==========
   required?: boolean                // 必填标记（自动生成验证规则）
   rules?: ValidationRule[]          // 自定义验证规则
-  
+
   // ========== 搜索工具 ==========
   isSearchTool?: boolean            // 是否为搜索工具栏
-  
+
   // ========== 组件配置 ==========
   widgetAttrs?: Record<string, any>  // 传递给组件的属性
   childWidget?: ChildWidgetConfig     // 子组件配置
@@ -1035,7 +1035,7 @@ const formItems = ref([
       }
     }
   },
-  
+
   // ========== 数字输入 ==========
   {
     formDataKey: 'age',
@@ -1053,7 +1053,7 @@ const formItems = ref([
       }
     }
   },
-  
+
   // ========== 下拉选择 ==========
   {
     formDataKey: 'gender',
@@ -1070,7 +1070,7 @@ const formItems = ref([
       }
     }
   },
-  
+
   // ========== 邮箱 ==========
   {
     formDataKey: 'email',
@@ -1090,7 +1090,7 @@ const formItems = ref([
       }
     }
   },
-  
+
   // ========== 手机号 ==========
   {
     formDataKey: 'phone',
@@ -1110,7 +1110,7 @@ const formItems = ref([
       }
     }
   },
-  
+
   // ========== 日期选择 ==========
   {
     formDataKey: 'birthday',
@@ -1128,7 +1128,7 @@ const formItems = ref([
       }
     }
   },
-  
+
   // ========== 树形选择 ==========
   {
     formDataKey: 'department',
@@ -1146,7 +1146,7 @@ const formItems = ref([
       }
     }
   },
-  
+
   // ========== 多行文本（单独占一行） ==========
   {
     formDataKey: 'remark',
@@ -1203,7 +1203,7 @@ const searchFormItems = ref([
       }
     }
   },
-  
+
   // 下拉筛选
   {
     formDataKey: 'category',
@@ -1220,7 +1220,7 @@ const searchFormItems = ref([
       }
     }
   },
-  
+
   // 树形筛选
   {
     formDataKey: 'deptId',
@@ -1238,7 +1238,7 @@ const searchFormItems = ref([
       }
     }
   },
-  
+
   // 日期范围
   {
     formDataKey: 'dateRange',
@@ -1263,7 +1263,7 @@ const searchFormItems = ref([
       }
     }
   },
-  
+
   // 日期时间范围
   {
     formDataKey: 'timeRange',
@@ -1281,11 +1281,11 @@ const searchFormItems = ref([
       }
     }
   },
-  
+
   // ========== 搜索工具栏 ==========
   // collapseNum: 折叠时显示的搜索项数量
   // collapseStatus: 初始折叠状态，false=展开，true=折叠
-  { 
+  {
     isSearchTool: true,
     collapseNum: 2,
     collapseStatus: false
@@ -1340,7 +1340,7 @@ const formItems = ref([
       }
     }
   },
-  
+
   // ========== 个人账户专属字段 ==========
   {
     formDataKey: 'personalName',
@@ -1382,7 +1382,7 @@ const formItems = ref([
       widgetAttrs: { placeholder: '请输入手机号', clearable: true }
     }
   },
-  
+
   // ========== 企业账户专属字段 ==========
   {
     formDataKey: 'companyName',
@@ -1417,7 +1417,7 @@ const formItems = ref([
     hidden: (v, formData) => formData.accountType !== 'enterprise',
     childWidget: {
       widget: 'image',
-      widgetAttrs: { 
+      widgetAttrs: {
         action: '/api/upload',
         listType: 'picture-card',
         maxCount: 1,
@@ -1425,7 +1425,7 @@ const formItems = ref([
       }
     }
   },
-  
+
   // ========== 政府机构专属字段 ==========
   {
     formDataKey: 'govName',
@@ -2056,7 +2056,7 @@ const tableRef = ref(null)
 onMounted(() => {
   const formApi = formRef.value.widgetApi
   const tableApi = tableRef.value.widgetApi
-  
+
   console.log('表单 API:', Object.keys(formApi))
   console.log('表格 API:', Object.keys(tableApi))
 })
@@ -2069,45 +2069,45 @@ onMounted(() => {
 interface FormApi {
   // 验证表单（返回 Promise<{ valid: boolean, fields?: any }>）
   validate(): Promise<{ valid: boolean, fields?: any }>
-  
+
   // 重置表单
   resetFields(): void
-  
+
   // 清空验证信息
   clearValidate(field?: string): void
-  
+
   // ========== Widget API ==========
   widgetApi: {
     // 获取单个字段的配置
     getWidget(formDataKey: string): WidgetConfig | null
-    
+
     // 动态设置字段的 options
     setWidgetOption(formDataKey: string, options: any[]): void
-    
+
     // 获取字段的 options（返回 Promise）
     getWidgetOption(formDataKey: string): Promise<any[]>
-    
+
     // 设置字段值
     setValue(formDataKey: string | string[], value: any): void
-    
+
     // 显示字段
     showWidgets(formDataKey: string | string[]): void
-    
+
     // 隐藏字段
     hiddenWidgets(formDataKey: string | string[]): void
-    
+
     // 禁用/启用字段
     disabledWidgets(formDataKey: string | string[], disabled: boolean): void
-    
+
     // 清除验证
     clearValidate(formDataKey?: string): void
-    
+
     // 事件派发
     dispatch(type: string, payload: any): void
-    
+
     // 订阅事件
     subscribeWidgetEvent(eventType: string, fn: Function): void
-    
+
     // 取消订阅
     unsubscribeWidgetEvent(eventType: string, fn: Function): void
   }
@@ -2121,13 +2121,13 @@ interface FormApi {
 interface TableApi {
   // 表格 ref
   vxeTableRef: any
-  
+
   // 表单 ref（用于单元格内编辑验证）
   elFormRef: any
-  
+
   // 验证
   validate(key?: string): Promise<{ valid: boolean }>
-  
+
   // Widget API
   widgetApi: {
     getWidget(key: string): WidgetConfig        // key 格式: '行索引.字段名'
@@ -2139,17 +2139,17 @@ interface TableApi {
     clearValidate(key?: string): void
     dispatch(type: string, payload: any): void
   }
-  
+
   // ========== 便捷方法 ==========
   // 获取已选中行的 ID 列表
   getSelections(): string[] | number[]
-  
+
   // 获取已选中行的完整对象列表
   getSelectionItems(): any[]
-  
+
   // 清空选择状态
   clearSelectionState(): void
-  
+
   // 应用自定义行高（VXE）
   applyColumnRowHeights(): void
 }
@@ -2231,11 +2231,11 @@ const formRef = ref(null)
 // 订阅字段值变化事件
 onMounted(() => {
   const api = formRef.value.widgetApi
-  
+
   api.subscribeWidgetEvent('change', ({ formDataKey, widgetValue }) => {
     console.log(`${formDataKey} 值变化:`, widgetValue.value)
   })
-  
+
   // 也可以使用 @notify 统一监听
 })
 
@@ -2478,7 +2478,7 @@ export const dialogFormItems = ref([
       v-model="searchFormData"
       @notify="handleSearchFormNotify"
     />
-    
+
     <!-- 工具栏按钮 -->
     <div class="toolbar">
       <el-button
@@ -2492,7 +2492,7 @@ export const dialogFormItems = ref([
         {{ btn.name }}
       </el-button>
     </div>
-    
+
     <!-- 数据表格 -->
     <DynamicTable
       ref="tableRef"
@@ -2523,7 +2523,7 @@ export const dialogFormItems = ref([
         </el-button>
       </template>
     </DynamicTable>
-    
+
     <!-- 编辑对话框 -->
     <el-dialog
       v-model="dialogVisible"
@@ -2662,7 +2662,7 @@ async function handleDelete(row, index) {
 async function handleSubmit() {
   const result = await dialogFormRef.value.validate()
   if (!result.valid) return
-  
+
   submitLoading.value = true
   try {
     if (dialogMode.value === 'add') {
@@ -2982,12 +2982,13 @@ rules: [
 #### 11.5.2 性能优化
 
 ```javascript
-// 使用 ref 包裹配置（响应式）
+// 需要响应式的配置用 ref 包裹（如表格列、表单项）
 const formItems = ref([...])        // ✅ 推荐
-const formItems = [...]              // ❌ 静态数据无需 ref
+const formItems = [...]             // 纯静态常量可直接导出普通数组
 
-// 大数据量使用 DynamicTableVxe
-const tableData = ref([])            // ✅
+// 大数据量表格：基准项目一律使用 DynamicTable；
+// 仅在确有性能瓶颈并完成评估后，才考虑 DynamicTableVxe（见 SKILL.md 注意事项）
+const tableData = ref([])           // ✅
 
 // 搜索防抖
 watch(searchFormData, useDebounceFn(() => {

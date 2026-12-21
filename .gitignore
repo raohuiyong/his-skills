@@ -1,0 +1,21 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# 依赖与构建产物
+node_modules/
+dist/
+build/
+
+# 环境变量与本地配置
+.env
+.env.*
+*.local
+
+# 临时目录
+.cowork-temp/
+tmp/
+*.log

@@ -1,13 +1,34 @@
 ---
 name: his
-description: HIS 系列项目（his-**-web）前端组件选型与编码规范，统一管理 5 个内部组件库：his-dynamic-widget（配置驱动的动态表单/动态表格引擎）、element-plus-his（基于开源 element-plus 二次封装的 UI 基础库）、his-business-widget（上传/地址/规则配置/导入/低代码等业务组件）、his-survey-widget（问卷量表设计）、his-emr-widget（电子病历领域组件）。编写 HIS 前端代码、选择组件、配置动态表格/表单时使用。
+description: HIS 系列项目（his-**-web）前端组件选型与编码规范，统一管理 5 个内部组件库：his-dynamic-widget（配置驱动的动态表单/动态表格引擎）、element-plus-his（基于开源 element-plus 二次封装的 UI 基础库）、his-business-widget（上传/地址/规则配置/导入/低代码等业务组件）、his-survey-widget（问卷量表设计）、his-emr-widget（电子病历领域组件）。当需要编写或修改 HIS 前端代码、选择组件、配置动态表格/表单、排查 HIS 组件库用法时使用；不适用于后端开发、需求分析、非 HIS 项目。
+version: 1.1.0
+last-updated: 2026-12-21
 license: MIT
 ---
 
 # 编码规范与组件使用指南
 
 > 本文档为每次编写代码前的必读规范，明确了组件选型优先级、使用策略和典型场景速查。
-> 内容基于 his-base-web 项目的真实引用情况整理。
+> 内容基于基准项目 `his-base-web` 的真实引用情况整理，更新于 2026-12-21。
+
+## 使用前提（先读）
+
+- **基准项目**：本文档的版本号、引用统计与"本项目使用情况"均以 `his-base-web` 为基准，是截至 2026-12-21 的快照。
+- **其他项目以本地为准**：其他 `his-*-web` 项目实际安装的组件库版本可能不同。引用文档中的组件、props、widget 类型前，先核对本地 `package.json` 与 `node_modules` 的实际导出/类型声明；文档与本地版本不一致时以本地版本为准，并在回复中说明差异。
+- **版本后缀**：`-prod.N` 为生产发布通道，`-beta.N` 为预发布通道；新需求优先与项目现有版本通道保持一致，跨通道升级前需确认兼容性。
+- **"本项目未使用/暂未引入"≠禁止**：这只描述基准项目快照。其他项目确认目标版本支持后可以使用；引入前先评估体积与依赖影响。
+- **依赖前提**：组件库为集团内部 npm 包，本 skill 不包含其源码；使用前需已配置公司内网 npm registry。
+
+## 红线清单（必须遵守）
+
+1. **凭据安全**：禁止在代码、配置、文档、示例、日志或对话中写入真实账号、密码、Token、Cookie、密钥或患者/生产数据；示例一律使用占位符。
+2. **依赖来源统一**：禁止从 `element-plus` 或 `@element-plus/*` 引入组件/hooks，禁止在 `package.json` 单独安装 `element-plus`；统一使用 `element-plus-his`。
+3. **禁止改库源码**：禁止修改 `node_modules` 或把组件库源码复制到业务仓库；需要改组件库时，在组件库仓库提交 MR。
+4. **禁止重复造轮子**：已有组件/配置驱动能力可满足时，不得手写等价实现；确需自研按「三、组件选型决策树」逐级判断。
+5. **不擅自引入新依赖**：引入文档未登记的第三方库/表格方案（如 `DynamicTableVxe`）前，先确认必要性并登记到本文档。
+6. **配置驱动优先**：列表页/表单页优先使用 `DynamicForm` + `DynamicTable` 的 JSON 配置，不在模板中重复手写表单控件与分页逻辑。
+7. **事件统一**：`DynamicTable` / `DynamicForm` 的交互统一在 `@notify` 中按 `eventType` / `clickedBtn.eventKey` 分发。
+8. **文档同步**：修改组件用法规则或升级组件库时，同步更新对应 reference、版本表与 `CHANGELOG.md`。
 
 ---
 
@@ -19,7 +40,7 @@ license: MIT
 | **element-plus-his** | `element-plus-his` | `0.0.161-beta.0` | 基于开源 [Element Plus](https://element-plus.org/) 二次封装的组件库，是上面组件库的底层 UI 依赖 | [USAGE](./references/element-plus-his-USAGE.md) |
 | **his-business-widget** | `his-business-widget` | `0.0.252-prod.0` | 业务组件库：上传、地址、规则配置、导入、低代码、打印/报表等 | [USAGE](./references/his-business-widget-USAGE.md) |
 | **his-survey-widget** | `his-survey-widget` | `0.0.1-beta.16` | 量表 / 评估问卷组件库：`SurveyDesign` 设计器及数据转换 | [USAGE](./references/his-survey-widget-USAGE.md) |
-| **his-emr-widget** | `his-emr-widget` | `0.1.324-prod.0` | 电子病历组件库：病历设计/渲染、护理、体温单、打印/PDF（本项目暂未引入）| [USAGE](./references/his-emr-widget-USAGE.md) |
+| **his-emr-widget** | `his-emr-widget` | `0.1.324-prod.0` | 电子病历组件库：病历设计/渲染、护理、体温单、打印/PDF（基准项目暂未引入）| [USAGE](./references/his-emr-widget-USAGE.md) |
 
 > ℹ️ **命名说明**
 > - UI 组件库只有一个名字：**`element-plus-his`**（基于开源 `element-plus` 二次封装，注意是 `element` 在前、`his` 在后）。所有 import 必须写 `from 'element-plus-his'`。
@@ -28,7 +49,7 @@ license: MIT
 
 ## 二、全局注册与初始化（main.js 标准写法）
 
-两个库都以 Vue 插件方式全局注册，**业务组件大多无需 import 即可在模板中使用**（`DynamicForm`、`DynamicTable`、`ElMessage` 等）。初始化时须注入依赖，否则字典、权限、上传、国际化等功能不可用。
+各组件库均以 Vue 插件方式全局注册。其中 `element-plus-his`、`his-dynamic-widget` 为必需基础；`his-business-widget`、`his-survey-widget`、`his-emr-widget` 按项目实际按需注册。注册后 `<el-xxx>`、`<DynamicForm>`、`<DynamicTable>` 等组件模板直接使用无需 import；`ElMessage`/`ElMessageBox` 等函数式 API 与 hooks 仍需从 `element-plus-his` 显式引入。初始化时须注入依赖，否则字典、权限、上传、国际化等功能不可用。
 
 ```js
 import ElementPlus from 'element-plus-his'
@@ -62,6 +83,20 @@ manualChunks(id) {
     if (id.includes('node_modules/element-plus-his')) return 'element-plus-his'
 }
 ```
+
+### 2.1 组件库依赖关系与升级规则
+
+```
+element-plus-his（底层 UI 基础库）
+  ├─ his-dynamic-widget（依赖 element-plus-his）
+  │    ├─ his-business-widget（peer 依赖 element-plus-his + his-dynamic-widget）
+  │    └─ his-survey-widget（peer 依赖 element-plus-his + his-dynamic-widget）
+  └─ his-emr-widget（相对独立，需单独注入 PDF/TinyMCE 静态资源）
+```
+
+- **成套升级**：`element-plus-his`、`his-dynamic-widget` 与依赖它们的 `his-business-widget` / `his-survey-widget` 应成套评估版本兼容，避免只升其中一个导致 API 不匹配。
+- **避免多实例**：`package.json` 中不得出现 `element-plus`；`vite.config.js` 的 `resolve.dedupe` 必须包含 `element-plus-his`，并保持与其他共享依赖（`vue`、`pinia`、`@vueuse/core`）一致。
+- **升级验证**：升级组件库后至少回归列表页（`DynamicTable` + 搜索 `DynamicForm`）、弹窗表单、上传、字典下拉与权限按钮。
 
 ---
 
@@ -282,6 +317,14 @@ useTableToolBarEvent('tableToolBar', (e) => {
     }
 })
 ```
+
+### 5.8 配置编写规范
+
+- **字段命名**：`formDataKey`、表格列 `prop` 使用英文驼峰（如 `userName`、`createTime`），不要使用中文或拼音 key。
+- **配置组织**：页面配置拆分到 `data/jsonConfig.jsx`（如 `searchFormItems`、`tableColumns`、`dialogFormItems`、`tableButtons`），页面组件只负责数据与事件。
+- **响应式类型**：`tableColumns`、`formItems` 等配置用 `ref([...])` 导出，**不要用 `computed`**（会导致表格列异常）；不需要响应式的纯静态常量可直接导出普通数组。
+- **唯一标识**：页面内 `DynamicTable` 与 `TableToolBar` 共用的 `id` 必须唯一，不能用固定常量在多个实例间复用。
+- **搜索防抖**：按字段实时搜索时对请求做防抖（如 300ms），避免每次输入都触发接口调用。
 
 ---
 
@@ -535,8 +578,22 @@ import { EmrForm, EmrFormInp, EmrFormRecord, EmrNursing, EmrTemperatureChart, se
 7. 弹窗内的表单推荐搭配 `DynamicForm` + `ElDialog` 使用
 8. `DynamicTable` 的默认空插槽已使用 `<his-empty />`，不需要重复使用
 9. `DynamicTable` 与 `TableToolBar` 一起使用时，绑定的 `id` 必须唯一；且 `columns` 不允许用 `computed` 计算获取，只能用 `ref` 响应式
-10. `DynamicTableVxe` / `DynamicTableV2` 本项目未使用，无明确需求不要引入
+10. `DynamicTableVxe` / `DynamicTableV2` 基准项目未使用；仅在确有性能瓶颈并完成评估后引入，不要默认使用
 11. 组件初始化依赖 `main.js` 注入的 `$getDict` / `$checkPermi` / `$staticResourcePrefix` 等，新建项目时务必完整移植
 12. `his-business-widget` 组件从子路径引入，且必须先 `app.use(HisBusinessWidget, { checkPermi, request, $i18n, methods })` 注册；`uploadOssFile` 同时被注入为动态组件的 `$uploadFilePublic`
 13. `his-survey-widget` 的接口数据与设计数据须用 `processApiDataToDesignData` / `processDesignDataToApiData` 转换，不要直接混用
-14. `his-emr-widget` 本项目暂未引入；如接入需注入 PDF/TinyMCE 静态资源，并优先做懒加载（体积约 2.7MB）
+14. `his-emr-widget` 基准项目暂未引入；其他项目如接入需注入 PDF/TinyMCE 静态资源，并优先做懒加载（体积约 2.7MB）
+15. 编写代码前先核对本地 `package.json` 中组件库版本，与本文档不一致时以本地版本为准
+16. 不允许修改 `node_modules` 或复制组件库源码到业务仓库，需要改库时在组件库仓库提交 MR
+17. 引入本文档未登记的第三方库或新组件方案前，先确认必要性并登记到本文档
+18. 示例与文档中禁止出现真实账号、密码、Token、内网凭据或患者数据
+
+---
+
+## 十一、文档维护
+
+- 本文档与 `references/*-USAGE.md` 面向集团内部开源，维护规则见仓库根目录 `CONTRIBUTING.md`。
+- 组件库发布不兼容变更或新增组件能力时，同一迭代内同步更新版本表、对应 reference 与 `CHANGELOG.md`。
+- 各 reference 头部的"快照信息"（基准项目、版本、更新日期、统计范围）应随更新同步修改；过期信息以本地实际版本为准。
+- 每季度复核一次版本表与"使用情况/引用统计"描述。
+- 安全事件按仓库根目录 `SECURITY.md` 处理。
