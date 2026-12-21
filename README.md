@@ -13,7 +13,10 @@ HIS 系列项目（`his-*-web`）的前端开发技能合集（Agent Skills）�
 
 ```text
 his-skills/
-├── .agents/plugins/marketplace.json   # 插件市场注册配置
+├── .agents/plugins/marketplace.json   # DSH / LobsterAI 插件市场注册配置
+├── .claude-plugin/marketplace.json    # Codex / Claude Code 插件市场配置
+├── .github/plugin/marketplace.json    # GitHub Copilot 插件市场配置
+├── .codex-plugin/plugin.json          # Codex 插件清单（skills 指向 ./skills/）
 ├── skills/
 │   ├── his/
 │   │   ├── SKILL.md                   # 规则入口：选型决策树、红线清单、速查
@@ -28,7 +31,11 @@ his-skills/
 
 ## 安装与使用
 
-1. 在支持 Agent Skills 的客户端中通过插件市场订阅本仓库（配置见 `.agents/plugins/marketplace.json`），或将 `skills/` 下的目录复制到客户端的 skill 目录。
+1. 在支持 Agent Skills 的客户端中通过插件市场订阅本仓库：
+   - **Codex / Claude Code**：添加插件市场 `https://github.com/raohuiyong/his-skills.git`（识别 `.claude-plugin/marketplace.json`，插件清单见 `.codex-plugin/plugin.json`）；
+   - **GitHub Copilot**：识别 `.github/plugin/marketplace.json`；
+   - **DSH / LobsterAI**：识别 `.agents/plugins/marketplace.json`；
+   - 也可以直接将 `skills/` 下的目录复制到客户端的 skill 目录。
 2. 使用 `his` skill 编写代码时，本地项目需具备以下前置条件：
    - 已配置公司内网 npm registry，并可安装 `element-plus-his`、`his-dynamic-widget`、`his-business-widget`、`his-survey-widget` 等内部包（本仓库**不包含**这些组件库的源码）；
    - 项目中已按 `skills/his/SKILL.md` 完成 `main.js` 的插件注册与依赖注入。

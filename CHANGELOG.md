@@ -2,6 +2,11 @@
 
 ## 2026-12-21
 
+### 修复
+
+- 新增 `.claude-plugin/marketplace.json`、`.codex-plugin/plugin.json`、`.github/plugin/marketplace.json`，修复 Codex 客户端添加插件市场时报 `File not found: marketplace.json` 的问题（原 `.agents/plugins/marketplace.json` 仅 DSH/LobsterAI 识别）。
+- 修正插件市场清单中的 `source` 为 `./` 相对路径，并补全插件描述、版本与 interface 元信息。
+
 ### 安全
 
 - 移除 `his-wiki` skill 中的明文账号密码，改为引导使用者本人登录或使用单点登录。

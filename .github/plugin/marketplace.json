@@ -1,0 +1,25 @@
+{
+  "name": "his-skills",
+  "description": "HIS 系列项目（his-*-web）前端组件规范与集团内部工具技能合集",
+  "owner": {
+    "name": "his-skills contributors",
+    "url": "https://github.com/raohuiyong/his-skills"
+  },
+  "plugins": [
+    {
+      "name": "his-skills",
+      "description": "HIS 前端组件选型与编码规范（his-dynamic-widget / element-plus-his / his-business-widget / his-survey-widget / his-emr-widget）及集团 Wiki 访问指引",
+      "source": "./",
+      "category": "productivity",
+      "tags": [
+        "his",
+        "vue",
+        "element-plus",
+        "frontend",
+        "component-library",
+        "skills"
+      ],
+      "skills": "skills/"
+    }
+  ]
+}

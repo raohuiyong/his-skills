@@ -1,0 +1,39 @@
+{
+  "name": "his-skills",
+  "version": "1.0.0",
+  "description": "HIS 系列项目（his-*-web）前端组件选型与编码规范，统一管理 5 个内部组件库，并提供集团 Wiki 访问指引。",
+  "author": {
+    "name": "his-skills contributors",
+    "url": "https://github.com/raohuiyong/his-skills"
+  },
+  "homepage": "https://github.com/raohuiyong/his-skills",
+  "repository": "https://github.com/raohuiyong/his-skills",
+  "license": "MIT",
+  "keywords": [
+    "his",
+    "vue",
+    "element-plus",
+    "frontend",
+    "component-library",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "HIS Skills",
+    "shortDescription": "HIS 前端组件规范与编码指南",
+    "longDescription": "提供 HIS 系列项目前端组件选型与编码规范：his-dynamic-widget、element-plus-his、his-business-widget、his-survey-widget、his-emr-widget 的使用规则与速查文档，以及集团 Wiki 访问指引。",
+    "developerName": "his-skills contributors",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions",
+      "Read"
+    ],
+    "websiteURL": "https://github.com/raohuiyong/his-skills",
+    "defaultPrompt": [
+      "使用 his skill 帮我选择并编写 HIS 前端页面代码",
+      "检查这个 HIS 页面的组件选型是否符合规范",
+      "参考 his skill 配置一个 DynamicTable 列表页"
+    ],
+    "brandColor": "#2563EB"
+  }
+}
