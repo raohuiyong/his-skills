@@ -1,0 +1,21 @@
+{
+	"name": "his-skills",
+	"interface": {
+		"displayName": "his-skills"
+	},
+	"plugins": [
+		{
+			"name": "his-skills",
+			"source": {
+				"source": "url",
+				"url": "https://github.com/raohuiyong/his-skills.git",
+				"ref": "main"
+			},
+			"policy": {
+				"installation": "AVAILABLE",
+				"authentication": "ON_INSTALL"
+			},
+			"category": "Productivity"
+		}
+	]
+}
