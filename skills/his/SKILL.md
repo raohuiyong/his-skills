@@ -1,8 +1,8 @@
 ---
 name: his
 description: HIS 系列项目（his-**-web）前端组件选型与编码规范，统一管理 5 个内部组件库：his-dynamic-widget（配置驱动的动态表单/动态表格引擎）、element-plus-his（基于开源 element-plus 二次封装的 UI 基础库）、his-business-widget（上传/地址/规则配置/导入/低代码等业务组件）、his-survey-widget（问卷量表设计）、his-emr-widget（电子病历领域组件）。当需要编写或修改 HIS 前端代码、选择组件、配置动态表格/表单、排查 HIS 组件库用法时使用；不适用于后端开发、需求分析、非 HIS 项目。
-version: 1.1.0
-last-updated: 2026-12-21
+version: 1.1.1
+last-updated: 2026-12-23
 license: MIT
 ---
 
