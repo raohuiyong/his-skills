@@ -9,7 +9,7 @@ license: MIT
 # 编码规范与组件使用指南
 
 > 本文档为每次编写代码前的必读规范，明确了组件选型优先级、使用策略和典型场景速查。
-> 内容基于基准项目 `his-base-web` 的真实引用情况整理，更新于 2026-12-21。
+> 一些使用习惯，可参考[MEMORY](./MEMORY.md)
 
 ## 使用前提（先读）
 
@@ -577,7 +577,7 @@ import { EmrForm, EmrFormInp, EmrFormRecord, EmrNursing, EmrTemperatureChart, se
 6. 需要数据字典时，通过 `childWidget.dictKey` 配置（依赖初始化注入 `$getDict`），无需手动维护选项列表
 7. 弹窗内的表单推荐搭配 `DynamicForm` + `ElDialog` 使用
 8. `DynamicTable` 的默认空插槽已使用 `<his-empty />`，不需要重复使用
-9. `DynamicTable` 与 `TableToolBar` 一起使用时，绑定的 `id` 必须唯一；且 `columns` 不允许用 `computed` 计算获取，只能用 `ref` 响应式
+9. `DynamicTable` / `TableToolBar` / `DynamicForm` 一起使用时，绑定的 `id` / `table-id` / `form-id` 必须唯一；且 `columns` 不允许用 `computed` 计算获取，只能用 `ref` 响应式
 10. `DynamicTableVxe` / `DynamicTableV2` 基准项目未使用；仅在确有性能瓶颈并完成评估后引入，不要默认使用
 11. 组件初始化依赖 `main.js` 注入的 `$getDict` / `$checkPermi` / `$staticResourcePrefix` 等，新建项目时务必完整移植
 12. `his-business-widget` 组件从子路径引入，且必须先 `app.use(HisBusinessWidget, { checkPermi, request, $i18n, methods })` 注册；`uploadOssFile` 同时被注入为动态组件的 `$uploadFilePublic`
